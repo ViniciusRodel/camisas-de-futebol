@@ -2,7 +2,7 @@
 document.title='Camisas do '+CLUBE.nome;document.getElementById('rodape').innerHTML=CLUBE.rodape;document.getElementById('clube').textContent=CLUBE.frase;
 // estampas do time em um arquivo so: tamanho do indice, indice e as imagens em seguida
 const EST=k=>`tex/${k}.webp`;
-const NOTAS=Array.isArray(CAMISAS[0].s);
+const NOTAS=CAMISAS.some(c=>Array.isArray(c.s));
 const $=i=>document.getElementById(i),EIXO=['Originalidade','Identidade','Uso no dia a dia','Fabricação'],med=c=>c.s.reduce((a,b)=>a+b)/4,br=v=>v.toFixed(2).replace('.',',');
 if(NOTAS)$('tb').innerHTML=CAMISAS.filter(c=>Array.isArray(c.s)).sort((a,b)=>med(b)-med(a)).map(c=>`<tr><td>${c.n}<small>${c.clube}</small></td>${c.s.map(v=>`<td>${v}</td>`).join('')}<td>${br(med(c))}</td></tr>`).join('');
 $('abas').innerHTML=[...new Set(CAMISAS.map(c=>c.clube))].map(k=>`<div><h2>Escolha a camisa</h2><div>${CAMISAS.map((c,i)=>c.clube==k?`<button id="aba-${c.id}" data-i="${i}"><img src="img/${c.id}.webp" alt="" width="104" height="104" loading="lazy">${c.g||c.n}</button>`:'').join('')}</div></div>`).join('');
